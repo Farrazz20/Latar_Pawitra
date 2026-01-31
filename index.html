@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mt. Penanggungan - Eco Hiking & Tourism</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- DESIGN SYSTEM & VARIABLES --- */
+        :root {
+            /* Palette: Modern Forest */
+            --primary: #10b981; /* Emerald 500 */
+            --primary-dark: #047857; /* Emerald 700 */
+            --secondary: #0f766e; /* Teal 700 */
+            --accent: #f59e0b; /* Amber 500 */
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --gray: #94a3b8;
+            
+            /* UI Effects */
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius-md: 0.75rem;
+            --radius-lg: 1rem;
+            --radius-full: 9999px;
+            
+            --nav-height: 80px;
+            --container-width: 1280px;
+        }
+        /* =========================================
+   TEMPLATE PENGGANTI BACKGROUND
+   ========================================= */
+
+/* 1. VARIABEL BACKGROUND (Ubah warna di sini) */
+:root {
+    /* Warna Background Standar */
+    --bg-body: #f8fafc;        /* Putih keabu-abuan (Light) */
+    --bg-card: #ffffff;        /* Putih bersih (White) */
+    --bg-dark: #0f172a;        /* Hitam kebiruan (Dark) */
+    --bg-accent: #10b981;      /* Hijau Emerald (Primary) */
+}
+
+/* 2. BACKGROUND GLOBAL (Untuk seluruh halaman) */
+body {
+    /* Background Utama Website */
+    background-color: var(--bg-body);
+    
+    /* --- PILIH SALAH SATU JIKA INGIN BACKGROUND GAMBAR DI BODY --- */
+    
+    /* Opsi A: Gambar Statis (Biasa) */
+    /* background-image: url('LINK_GAMBAR_ANDA_DISINI'); */
+    /* background-size: cover; */
+    /* background-position: center; */
+    /* background-attachment: fixed; */
+    /* background-repeat: no-repeat; */
+}
+
+
+/* =========================================
+   3. UTILITY CLASS (Cara Pakai: class="...")
+   ========================================= */
+
+/* A. WARNA SOLID (Polos) */
+.bg-solid-white { background-color: var(--bg-card); }
+.bg-solid-light  { background-color: #f1f5f9; } /* Abu-abu sangat muda */
+.bg-solid-dark   { background-color: var(--bg-dark); color: white; }
+.bg-solid-green  { background-color: var(--bg-accent); color: white; }
+.bg-solid-accent { background-color: #f0fdf4; } /* Hijau sangat muda */
+
+/* B. GRADASI WARNA (Modern) */
+.bg-gradient-hero {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.9), rgba(15, 118, 110, 0.95));
+    color: white;
+}
+
+.bg-gradient-cool {
+    background: linear-gradient(to right, #4facfe 0%, #00f2fe 100%);
+    color: white;
+}
+
+.bg-gradient-warm {
+    background: linear-gradient(to right, #fa709a 0%, #fee140 100%);
+    color: white;
+}
+
+
+/* C. BACKGROUND GAMBAR (Dengan Overlay Gelap Otomatis) */
+/* Penggunaan: <section class="bg-image" style="background-image: url('...');"> */
+
+.bg-image {
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+    width: 100%;
+}
+
+/* Efek Overlay (Kabut Gelap) agar tulisan tetap terbaca di atas gambar */
+.bg-image::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* Kecerahan 0.5 (50%). Ubah 0.5 jika terlalu gelap/terang */
+    z-index: 1;
+}
+
+/* Pastikan konten (text/tombol) muncul di ATAS overlay */
+.bg-image > * {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* D. BACKGROUND PARALLAX (Efek 3D saat di-scroll) */
+/* Penggunaan: class="bg-parallax" di section Hero */
+.bg-parallax {
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+
+/* =========================================
+   4. PATTERN BACKGROUND (Pola Tekstur)
+   ========================================= */
+
+/* Pola Titik (Dotted) */
+.bg-pattern-dots {
+    background-color: #ffffff;
+    background-image: radial-gradient(#10b981 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+/* Pola Grid (Kotak-kotak halus) */
+.bg-pattern-grid {
+    background-color: #f8fafc;
+    background-image: linear-gradient(#e2e8f0 1px, transparent 1px), linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; -webkit-tap-highlight-color: transparent; }
+        
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- UTILITY CLASSES --- */
+        .container {
+            width: 90%;
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .section-padding { padding: 6rem 0; }
+        .text-center { text-align: center; }
+        .text-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 32px;
+            border-radius: var(--radius-full);
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            cursor: pointer;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after {
+            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255,255,255,0.2); transform: scaleX(0); transform-origin: right;
+            transition: transform 0.3s;
+        }
+
+        .btn:hover::after { transform: scaleX(1); transform-origin: left; }
+        .btn:active { transform: scale(0.96); }
+
+        .btn-primary { background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: white; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4); }
+        .btn-secondary { background: white; color: var(--primary); border: 2px solid var(--primary); }
+        .btn-secondary:hover { background: var(--light); }
+
+        /* --- PRELOADER --- */
+        #preloader {
+            position: fixed; inset: 0; background: white; z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+        .loader {
+            width: 48px; height: 48px;
+            border: 5px solid var(--light);
+            border-bottom-color: var(--primary);
+            border-radius: 50%;
+            animation: rotation 1s linear infinite;
+        }
+        @keyframes rotation { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+        /* --- NAVBAR --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; height: var(--nav-height);
+            background: var(--glass);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+        }
+        
+        header.scrolled { background: rgba(255, 255, 255, 0.95); box-shadow: var(--shadow-sm); }
+
+        .nav-container {
+            display: flex; align-items: center; justify-content: space-between;
+            height: 100%;
+        }
+
+        .logo {
+            font-weight: 800; font-size: 1.5rem; color: var(--dark);
+            text-decoration: none; display: flex; align-items: center; gap: 10px;
+            letter-spacing: -0.5px;
+        }
+        .logo i { color: var(--primary); font-size: 1.8rem; }
+
+        .desktop-nav { display: none; gap: 2.5rem; }
+        .desktop-nav a {
+            text-decoration: none; color: var(--dark); font-weight: 500;
+            font-size: 0.95rem; position: relative; transition: color 0.3s;
+        }
+        .desktop-nav a:hover, .desktop-nav a.active { color: var(--primary); }
+        .desktop-nav a::after {
+            content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0;
+            background: var(--primary); transition: width 0.3s;
+        }
+        .desktop-nav a:hover::after { width: 100%; }
+
+        .hamburger { font-size: 1.5rem; cursor: pointer; color: var(--dark); transition: transform 0.3s; }
+        .hamburger:hover { transform: scale(1.1); color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex; align-items: center; justify-content: center;
+            color: white; overflow: hidden;
+            margin-top: -80px; /* Full height */
+        }
+
+        .hero-bg {
+            position: absolute; inset: 0;
+            background: url('https://picsum.photos/seed/penanggungan_fog/1920/1080.jpg') no-repeat center/cover;
+            z-index: -2;
+            transform: scale(1.1); /* Parallax potential */
+        }
+
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.3), rgba(0,0,0,0.7));
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center; max-width: 800px; padding: 0 20px;
+        }
+
+        .hero-title {
+            font-size: 3.5rem; line-height: 1.1; font-weight: 800; margin-bottom: 1.5rem;
+            letter-spacing: -1px; text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle { font-size: 1.2rem; margin-bottom: 2.5rem; opacity: 0.9; font-weight: 400; }
+
+        /* --- ANIMATIONS --- */
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        
+        .reveal-left { opacity: 0; transform: translateX(-50px); transition: all 0.8s ease; }
+        .reveal-left.active { opacity: 1; transform: translateX(0); }
+        
+        .reveal-right { opacity: 0; transform: translateX(50px); transition: all 0.8s ease; }
+        .reveal-right.active { opacity: 1; transform: translateX(0); }
+
+        /* --- CARD STYLES --- */
+        .card {
+            background: white; border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md); overflow: hidden;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(0,0,0,0.02);
+        }
+        .card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+
+        .card-img {
+            width: 100%; height: 250px; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .card:hover .card-img { transform: scale(1.05); }
+        
+        .card-body { padding: 2rem; }
+        .card-title { font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--dark); }
+        .card-text { color: var(--gray); font-size: 0.95rem; margin-bottom: 1.5rem; }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .gallery-item {
+            position: relative; border-radius: var(--radius-lg); overflow: hidden;
+            height: 300px; cursor: pointer;
+        }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+        .gallery-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            display: flex; align-items: flex-end; padding: 1.5rem;
+            opacity: 0; transition: 0.3s;
+        }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-text { color: white; transform: translateY(10px); transition: 0.3s; }
+        .gallery-item:hover .gallery-text { transform: translateY(0); }
+
+        /* --- MERCH --- */
+        .merch-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem; }
+        .price-tag { color: var(--primary); font-weight: 800; font-size: 1.25rem; }
+
+        /* --- BOOKING FORM --- */
+        .booking-container { max-width: 900px; margin: 0 auto; background: white; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); padding: 3rem; }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group.full { grid-column: 1 / -1; }
+        
+        .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; font-size: 0.9rem; color: var(--dark); }
+        .form-input {
+            width: 100%; padding: 12px 16px;
+            border: 2px solid #e2e8f0; border-radius: var(--radius-md);
+            font-family: inherit; font-size: 1rem; transition: all 0.3s; background: var(--light);
+        }
+        .form-input:focus { border-color: var(--primary); background: white; box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.1); }
+
+        /* --- MODAL --- */
+        .modal {
+            position: fixed; inset: 0; background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(5px); z-index: 2000;
+            display: none; align-items: center; justify-content: center;
+            opacity: 0; transition: opacity 0.3s;
+        }
+        .modal.show { opacity: 1; }
+        .modal-content {
+            background: white; width: 90%; max-width: 500px;
+            border-radius: 1.5rem; padding: 2rem; position: relative;
+            transform: translateY(20px); transition: 0.3s;
+        }
+        .modal.show .modal-content { transform: translateY(0); }
+        .success-icon {
+            width: 80px; height: 80px; background: #d1fae5; color: var(--primary);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 2.5rem; margin: 0 auto 1.5rem;
+        }
+
+        /* --- FAB (Floating Action Button) --- */
+        .fab {
+            position: fixed; bottom: 30px; right: 30px;
+            width: 60px; height: 60px; background: var(--primary);
+            color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.4);
+            z-index: 900; transition: transform 0.3s; text-decoration: none; font-size: 1.5rem;
+        }
+        .fab:hover { transform: scale(1.1) rotate(10deg); }
+
+        /* --- FOOTER --- */
+        footer { background: var(--dark); color: white; padding: 4rem 0 2rem; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 3rem; margin-bottom: 3rem; }
+        .footer-title { font-size: 1.2rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--primary); }
+        .footer-link { display: block; color: #94a3b8; margin-bottom: 0.8rem; text-decoration: none; transition: 0.3s; }
+        .footer-link:hover { color: white; padding-left: 5px; }
+
+        /* --- MOBILE MENU --- */
+        .mobile-menu {
+            position: fixed; inset: 0; background: white; z-index: 1001;
+            transform: translateX(100%); transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 2rem; display: flex; flex-direction: column;
+        }
+        .mobile-menu.active { transform: translateX(0); }
+        .menu-close { align-self: flex-end; font-size: 2rem; margin-bottom: 2rem; cursor: pointer; }
+        .mobile-link {
+            font-size: 1.5rem; font-weight: 600; padding: 1rem 0;
+            border-bottom: 1px solid #f1f5f9; color: var(--dark); text-decoration: none;
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .mobile-link i { color: var(--primary); width: 30px; }
+        /* =========================================
+        MODAL ATURAN & PERALATAN (TERMS)
+        ========================================= */
+
+/* Wrapper Modal Utama */
+#termsModal {
+    position: fixed;
+    inset: 0; /* Top 0, Right 0, Bottom 0, Left 0 */
+    background: rgba(15, 23, 42, 0.8); /* Background gelap transparan */
+    backdrop-filter: blur(5px);
+    z-index: 3000;
+    display: none; /* Default tertutup */
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Animasi Muncul */
+#termsModal.show {
+    opacity: 1;
+}
+
+/* Isi Modal */
+.terms-content {
+    background: white;
+    width: 100%;
+    max-width: 500px;
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    position: relative;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+}
+
+/* Header Modal */
+.terms-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 1.5rem;
+}
+.terms-header h2 {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--dark);
+}
+
+/* Area Scroll (Agar tidak memenuhi layar HP) */
+.terms-body {
+    flex: 1;
+    overflow-y: auto;
+    padding-right: 10px; /* Space untuk scrollbar */
+    margin-bottom: 1.5rem;
+}
+
+/* Styling Scrollbar agar rapi */
+.terms-body::-webkit-scrollbar { width: 6px; }
+.terms-body::-webkit-scrollbar-track { background: #f1f5f9; }
+.terms-body::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+.terms-body::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Sub-judul Section */
+.terms-section-title {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #10b981; /* Warna Primary */
+    font-weight: 800;
+    margin: 1.5rem 0 0.8rem 0;
+    border-bottom: 2px solid #f1f5f9;
+    padding-bottom: 5px;
+}
+
+/* List Item (Kotak Ceklis) */
+.terms-list {
+    list-style: none;
+    padding: 0;
+}
+.terms-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #334155;
+    line-height: 1.5;
+}
+
+/* Ikon Checklist */
+.terms-list li i {
+    color: #ef4444; /* Merah/Icon Penting */
+    margin-top: 4px; /* Rapikan posisi icon */
+}
+
+/* Checkbox Agreement (Saya Setuju) */
+.terms-agreement {
+    background: #f0fdf4; /* Hijau muda */
+    border: 1px solid #bbf7d0;
+    padding: 1rem;
+    border-radius: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.terms-agreement:hover {
+    background: #dcfce7;
+    border-color: #86efac;
+}
+
+.custom-checkbox {
+    width: 20px;
+    height: 20px;
+    border: 2px solid #10b981;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: white;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.terms-agreement input:checked + .custom-checkbox {
+    background: #10b981;
+    border-color: #10b981;
+}
+
+.agreement-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #065f46;
+    cursor: pointer;
+}
+
+/* Tombol Konfirmasi */
+.btn-confirm-terms {
+    width: 100%;
+    padding: 14px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 0.75rem;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn-confirm-terms:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 15px -3px rgba(16, 185, 129, 0.4);
+}
+.btn-confirm-terms:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .desktop-nav { display: none; }
+            .hamburger { display: block; }
+            .fab { bottom: 20px; right: 20px; width: 50px; height: 50px; }
+        }
+
+        @media (min-width: 992px) {
+            .desktop-nav { display: flex; }
+            .hamburger { display: none; }
+            .booking-container { padding: 4rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PRELOADER -->
+    <div id="preloader"><div class="loader"></div></div>
+
+    <!-- STICKY NAVBAR -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo"><img src="logo Mt.Penanggungan.png" style="height: 60px; margin-right: 18px;">
+            <nav class="desktop-nav">
+                <a href="#hero" class="active">Beranda</a>
+                <a href="#about">Tentang</a>
+                <a href="#trails">Jalur</a>
+                <a href="#gallery">Galeri</a>
+                <a href="#merch">Merch</a>
+                <a href="#booking" class="btn btn-primary" style="padding: 8px 24px; font-size: 0.9rem;">Booking</a>
+            </nav>
+            <div class="hamburger" onclick="toggleMenu()"><i class="fa-solid fa-bars"></i></div>
+        </div>
+    </header>
+
+    <!-- MOBILE MENU -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="menu-close" onclick="toggleMenu()">&times;</div>
+        <a href="#hero" class="mobile-link" onclick="toggleMenu()"><i class="fa-solid fa-house"></i> Beranda</a>
+        <a href="#about" class="mobile-link" onclick="toggleMenu()"><i class="fa-solid fa-circle-info"></i> Tentang</a>
+        <a href="#trails" class="mobile-link" onclick="toggleMenu()"><i class="fa-solid fa-person-hiking"></i> Jalur</a>
+        <a href="#gallery" class="mobile-link" onclick="toggleMenu()"><i class="fa-solid fa-images"></i> Galeri</a>
+        <a href="#booking" class="mobile-link" onclick="toggleMenu()"><i class="fa-solid fa-calendar-check"></i> Booking</a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="hero" class="bg-image bg-parallax" style="background-image: url('https://s3-us-west-1.amazonaws.com/peakery-media/images/items/main/cache/gunung-penanggungan-2.jpg.1920x1440_q95_crop.jpg');">
+        <div class="hero-content reveal active">
+            <h1 class="hero-title">Rasakan Kedamaian <br> <span class="text-gradient">Di Puncak Penanggungan</span></h1>
+            <p class="hero-subtitle">Petualangan alam yang menenangkan jiwa, dikelilingi sejarah kuno dan keindahan Trawas.</p>
+            <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+                <a href="#booking" class="btn btn-primary">Mulai Petualangan</a>
+                <a href="#trails" class="btn btn-secondary">Lihat Jalur</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <!-- ABOUT -->
+        <section id="about" class="section-padding">
+            <div class="container">
+                <div class="reveal text-center" style="max-width: 700px; margin: 0 auto 3rem;">
+                    <span style="background: #ecfdf5; color: var(--primary); padding: 5px 15px; border-radius: 20px; font-weight: 600; font-size: 0.9rem;">Destinasi Terbaik Mojokerto</span>
+                    <h2 style="font-size: 2.5rem; font-weight: 800; margin: 1rem 0;">Lebih dari Sekadar Mendaki</h2>
+                    <p style="color: var(--gray);">Gunung Penanggungan menawarkan perpaduan sempurna antara tantangan fisik yang ramah pemula dan kedalaman sejarah purbakala.</p>
+                </div>
+                <div class="gallery-grid" style="grid-template-columns: 1fr 1fr;">
+                    <div class="card reveal-left">
+                        <img src="https://static.promediateknologi.id/crop/0x0:0x0/750x500/webp/photo/p2/229/2023/12/22/situs-penanggungan-2-ok-3112794185.jpg" alt="Candi" class="card-img" style="height: 300px;">
+                        <div class="card-body">
+                            <h3 class="card-title">Warisan Sejarah</h3>
+                            <p class="card-text">Gunung Penanggungan atau Gunung Pawitra merupakan situs suci kuno yang dianggap sebagai potongan puncak Mahameru dalam mitologi Jawa. Kawasan ini menyimpan ratusan punden berundak dan candi bersejarah yang berfungsi sebagai pusat spiritual bagi kerajaan-kerajaan besar mulai dari era Medang hingga Majapahit..</p>
+                        </div>
+                    </div>
+                    <div class="card reveal-right">
+                        <img src="https://assets.pikiran-rakyat.com/crop/0x0:0x0/720x0/webp/photo/2025/04/23/3581833918.jpg" alt="Hutan" class="card-img" style="height: 300px;">
+                        <div class="card-body">
+                            <h3 class="card-title">Alam Hayati</h3>
+                            <p class="card-text">Gunung Penanggungan memiliki lanskap unik berupa puncak kerucut yang dikelilingi oleh empat bukit lebih rendah, menciptakan formasi mirip mandala suci. Kondisi alamnya didominasi oleh hutan tadah hujan di bagian bawah, sementara area mendekati puncak cenderung gersang dengan hamparan savana dan vegetasi semak akibat tanah yang berbatu dan kering..</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRAILS -->
+        <section id="trails" class="section-padding" style="background: #f8fafc;">
+            <div class="container">
+                <h2 class="text-center reveal" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem;">Pilihan Jalur Pendakian</h2>
+                <div class="gallery-grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));">
+                    <!-- Card 1 -->
+                    <div class="card reveal">
+                        <img src="https://suaramojokerto.com/wp-content/uploads/2021/09/IMG-20210921-WA0060.jpg" alt="Tamiajeng" class="card-img">
+                        <div class="card-body">
+                            <div style="display:flex; justify-content:space-between; margin-bottom: 1rem;">
+                                <span style="background:#dcfce7; color:#166534; padding:4px 10px; border-radius:10px; font-size:0.8rem; font-weight:700;">POPULER</span>
+                                <span style="color:var(--gray);"><i class="fa-regular fa-clock"></i> 4 Jam</span>
+                            </div>
+                            <h3 class="card-title">Via Tamiajeng</h3>
+                            <p class="card-text">Jalur paling ramah pemula dengan akses kendaraan mudah dan pemandangan sawah terasering.</p>
+                            <button class="btn btn-secondary" style="width:100%;" onclick="flyToMap(-7.668, 112.576)">Lihat Lokasi</button>
+                        </div>
+                    </div>
+                    <!-- Card 2 -->
+                    <div class="card reveal">
+                        <img src="https://image.idntimes.com/post/20240520/img-8297-04613b47306a203bf6e3fb7fcbf82fd4-f84c7fab7ceac3b616fa1c08fefa91db.jpeg" alt="Kedungudi" class="card-img">
+                        <div class="card-body">
+                            <div style="display:flex; justify-content:space-between; margin-bottom: 1rem;">
+                                <span style="background:#e0f2fe; color:#075985; padding:4px 10px; border-radius:10px; font-size:0.8rem; font-weight:700;">AIR TERJUN</span>
+                                <span style="color:var(--gray);"><i class="fa-regular fa-clock"></i> 4.5 Jam</span>
+                            </div>
+                            <h3 class="card-title">Via Kedungudi</h3>
+                            <p class="card-text">Jalur tenang yang melewati hutan pinus dan aliran sungai kecil yang segar.</p>
+                            <button class="btn btn-secondary" style="width:100%;" onclick="flyToMap(-7.625, 112.562)">Lihat Lokasi</button>
+                        </div>
+                    </div>
+                    <!-- Card 3 -->
+                    <div class="card reveal">
+                        <img src="https://asset.kompas.com/crops/B0E8e-0mSReLiIS8YoB7d7PUTZc=/0x0:1800x1200/750x500/data/photo/2023/09/26/65126e6e7092e.jpg" alt="Jolotundo" class="card-img">
+                        <div class="card-body">
+                            <div style="display:flex; justify-content:space-between; margin-bottom: 1rem;">
+                                <span style="background:#fef3c7; color:#92400e; padding:4px 10px; border-radius:10px; font-size:0.8rem; font-weight:700;">SEJARAH</span>
+                                <span style="color:var(--gray);"><i class="fa-regular fa-clock"></i> 5 Jam</span>
+                            </div>
+                            <h3 class="card-title">Via Jolotundo</h3>
+                            <p class="card-text">Memulai perjalanan dari dekat Candi Jolotundo. Cocok untuk pecinta budaya.</p>
+                            <button class="btn btn-secondary" style="width:100%;" onclick="flyToMap(-7.608, 112.585)">Lihat Lokasi</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section id="gallery" class="section-padding">
+            <div class="container">
+                <h2 class="text-center reveal" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem;">Galeri Dokumentasi</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item reveal">
+                        <img src="https://www.suarasurabaya.net/wp-content/uploads/2022/08/WhatsApp-Image-2022-08-12-at-16.01.41-1.jpeg" alt="Sunrise">
+                        <div class="gallery-overlay"><p class="gallery-text">Sunrise Puncak</p></div>
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="https://blue.kumparan.com/image/upload/fl_progressive,fl_lossy,c_fill,f_auto,q_auto:best,w_640/v1634025439/01j8c34kkgtfhexwbyvmgpkyvk.jpg" alt="Camping">
+                        <div class="gallery-overlay"><p class="gallery-text">Camping Ground</p></div>
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="https://travelspromo.com/wp-content/uploads/2020/12/Pemandangan-dari-Puncak-Penanggungan-EiMz.jpg" alt="Kabut">
+                        <div class="gallery-overlay"><p class="gallery-text">Kabut Pagi</p></div>
+                    </div>
+                    <div class="gallery-item reveal">
+                        <img src="https://images.genpi.co/uploads/data/images/2019/GUNUNG%20PENANGGUNGAN%20BENDERA.jpg" alt="Group">
+                        <div class="gallery-overlay"><p class="gallery-text">Komunitas</p></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- MERCH -->
+        <section id="merch" class="section-padding" style="background: #f0fdf4;">
+            <div class="container">
+                <h2 class="text-center reveal" style="font-size: 2.5rem; font-weight: 800; margin-bottom: 3rem;">Oleh-Oleh Eksklusif</h2>
+                <div class="merch-grid">
+                    <div class="card reveal">
+                        <img src="Ganci.png" alt="Gantungan Kunci" class="card-img">
+                        <div class="card-body text-center">
+                            <h3 class="card-title">Gantungan Kunci Kayu</h3>
+                            <p class="price-tag">Rp 15.000</p>
+                            <button class="btn btn-primary" style="width:100%;" onclick="openMerchModal('Gantungan Kunci', 15000)">Beli</button>
+                        </div>
+                    </div>
+                    <div class="card reveal">
+                        <img src="stiker.png" alt="Sticker" class="card-img">
+                        <div class="card-body text-center">
+                            <h3 class="card-title">Sticker Waterproof</h3>
+                            <p class="price-tag">Rp 10.000</p>
+                            <button class="btn btn-primary" style="width:100%;" onclick="openMerchModal('Sticker Waterproof', 10000)">Beli</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BOOKING FORM -->
+        <section id="booking" class="section-padding">
+            <div class="container">
+                <div class="booking-container reveal">
+                    <h2 class="text-center" style="margin-bottom: 2rem;">Formulir Reservasi</h2>
+                    <form id="bookingForm">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label class="form-label">Nama Lengkap</label>
+                                <input type="text" id="name" class="form-input" placeholder="Nama Pendaki" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">NIK (KTP)</label>
+                                <input type="number" id="nik" class="form-input" placeholder="16 digit angka" required>
+                            </div>
+                            <div class="form-group full">
+                                <label class="form-label">Alamat Lengkap</label>
+                                <input type="text" id="address" class="form-input" placeholder="Jalan, RT/RW, Kota" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">No. WhatsApp</label>
+                                <input type="tel" id="contact" class="form-input" placeholder="08xxxxxxxxxx" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Tanggal Pendakian</label>
+                                <input type="date" id="date" class="form-input" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Jumlah Pendaki</label>
+                                <select id="pax" class="form-input">
+                                    <option value="1">1 Orang</option>
+                                    <option value="2" selected>2 Orang</option>
+                                    <option value="3">3 Orang</option>
+                                    <option value="4">4+ Orang</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Jalur</label>
+                                <select id="trail" class="form-input">
+                                    <option value="Tamiajeng">Via Tamiajeng</option>
+                                    <option value="Kedungudi">Via Kedungudi</option>
+                                    <option value="Jolotundo">Via Jolotundo</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Pembayaran</label>
+                                <select id="payment" class="form-input">
+                                    <option value="QRIS">QRIS (All Payment)</option>
+                                    <option value="DANA">DANA</option>
+                                    <option value="OVO">OVO</option>
+                                    <option value="GOPAY">GoPay</option>
+                                    <option value="BCA">Transfer BCA</option>
+                                    <option value="BCA">Transfer BNI</option>
+                                    <option value="BCA">Transfer Mandiri</option>
+                                    <option value="BCA">Transfer BRI</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; padding: 15px;">Konfirmasi Booking</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAP -->
+        <section id="map-section" class="section-padding" style="background: #e2e8f0;">
+            <div class="container">
+                <div id="map" style="height: 500px; width: 100%; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); border: 4px solid white;"></div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="footer-title">MT. PENANGGUNGAN</h3>
+                    <p style="opacity: 0.7; margin-bottom: 1rem;">Eco-tourism terbaik di Mojokerto. Menyediakan pengalaman hiking yang aman, nyaman, dan bertanggung jawab.</p>
+                    <div style="display: flex; gap: 1rem; margin-top: 1.5rem;">
+                        <a href="#" style="color:white; font-size: 1.2rem;"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" style="color:white; font-size: 1.2rem;"><i class="fa-brands fa-facebook"></i></a>
+                        <a href="#" style="color:white; font-size: 1.2rem;"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div>
+                    <h3 class="footer-title">Menu Cepat</h3>
+                    <a href="#about" class="footer-link">Tentang</a>
+                    <a href="#trails" class="footer-link">Jalur</a>
+                    <a href="#gallery" class="footer-link">Galeri</a>
+                    <a href="#booking" class="footer-link">Booking</a>
+                </div>
+                <div>
+                    <h3 class="footer-title">Kontak Kami</h3>
+                    <p class="footer-link"><i class="fa-solid fa-location-dot" style="width:20px;"></i> Jl. Raya Trawas, Mojokerto</p>
+                    <p class="footer-link"><i class="fa-solid fa-phone" style="width:20px;"></i> +62 812-3456-7890</p>
+                    <p class="footer-link"><i class="fa-solid fa-envelope" style="width:20px;"></i> info@penanggungan.id</p>
+                </div>
+            </div>
+            <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 2rem; text-align: center; opacity: 0.6; font-size: 0.9rem;">
+                &copy; 2026 Mt. Penanggungan. All Rights Reserved. <a href="admin.html" style="color:rgba(255,255,255,0.2); text-decoration:none;"><i class="fa-solid fa-lock"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING BTN (Mobile) -->
+    <a href="#booking" class="fab"><i class="fa-solid fa-paper-plane"></i></a>
+
+    <!-- MODAL BOOKING -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content text-center">
+            <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+            <h3 style="margin-bottom: 1rem;">Booking Berhasil!</h3>
+            <p style="color:var(--gray); margin-bottom: 1.5rem;">Simpan ID Reservasi Anda dan tunjukkan barcode ini di basecamp.</p>
+            <div style="background:#f8fafc; padding:1rem; border-radius:10px; margin-bottom:1.5rem; text-align:left; font-size:0.9rem;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span>ID:</span> <strong id="m-id"></strong></div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span>Nama:</span> <strong id="m-name"></strong></div>
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span>Tgl:</span> <strong id="m-date"></strong></div>
+                <div style="display:flex; justify-content:space-between;"><span>Status:</span> <strong style="color:orange;">Menunggu Pembayaran</strong></div>
+            </div>
+            <svg id="barcode"></svg>
+            <button class="btn btn-primary" style="width:100%; margin-top:1.5rem;" onclick="closeModal('bookingModal')">Tutup</button>
+        </div>
+    </div>
+
+<!-- MODAL PERATURAN & PERALATAN -->
+<div id="termsModal">
+    <div class="terms-content">
+        <div class="terms-header">
+            <i class="fa-solid fa-clipboard-check" style="color: var(--primary); font-size: 1.8rem;"></i>
+            <h2>Ceklis Reservasi</h2>
+        </div>
+
+        <div class="terms-body">
+            <!-- Section 1: Peraturan -->
+            <h4 class="terms-section-title">Peraturan Pendakian</h4>
+            <ul class="terms-list">
+                <li>
+                    <i class="fa-solid fa-leaf"></i>
+                    <span>Menerapkan prinsip <strong>"Bawa Turun Sampah"</strong>. Jangan membuang sampah di jalur.</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-mosque"></i>
+                    <span>Menjaga kepatuhan, sopan santun, dan menjaga keheningan alam.</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span>Wajib lapor diri di pos perizinan Basecamp sebelum naik dan turun.</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-tree"></i>
+                    <span>Dilarang merusak vegetasi / mencoret-coret batu atau pepohonan.</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-campground"></i>
+                    <span>Mendirikan tenda hanya di area yang ditentukan (Camping Ground).</span>
+                </li>
+            </ul>
+
+            <!-- Section 2: Peralatan Minimal -->
+            <h4 class="terms-section-title">Peralatan Wajib (Gear)</h4>
+            <ul class="terms-list">
+                <li>
+                    <i class="fa-solid fa-shoe-prints"></i>
+                    <span>Sepatu hiking / alas kaki dengan grip kuat (non-slip).</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-suitcase-rolling"></i>
+                    <span>Tas Carrier / Ransel yang ergonomis.</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-shirt"></i>
+                    <span>Jaket hangat tebal (windproof/waterproof).</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-cloud-rain"></i>
+                    <span>Jas hujan / Poncho (disarankan).</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-lightbulb"></i>
+                    <span>Senter / Headlamp (wajib untuk malam/atas jam 5 sore).</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-utensils"></i>
+                    <span>Logistik makanan & minuman yang cukup (minimal 2L air/orang).</span>
+                </li>
+                <li>
+                    <i class="fa-solid fa-briefcase-medical"></i>
+                    <span>P3K Pribadi (Obat pribadi & obat umum).</span>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Checkbox Persetujuan -->
+        <label class="terms-agreement">
+            <input type="checkbox" id="agreeCheckbox" style="display: none;">
+            <div class="custom-checkbox"><i class="fa-solid fa-check"></i></div>
+            <span class="agreement-text">Saya telah membaca peraturan dan membawa peralatan minimal.</span>
+        </label>
+
+        <button id="btnFinalConfirm" class="btn-confirm-terms" disabled>Lanjut ke Pembayaran</button>
+    </div>
+</div>
+
+    <!-- MODAL MERCH -->
+    <div class="modal" id="merchModal">
+        <div class="modal-content">
+            <h3 class="text-center">Checkout Merchandise</h3>
+            <p class="text-center" style="color:var(--gray); margin-bottom:1rem;" id="m-prod-name">-</p>
+            <form id="merchForm">
+                <input type="hidden" id="merchNameInp">
+                <input type="hidden" id="merchPriceInp">
+                <div class="form-group">
+                    <label class="form-label">Nama Penerima</label>
+                    <input type="text" id="m-name-merch" class="form-input" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Alamat Pengiriman</label>
+                    <textarea id="m-addr-merch" class="form-input" rows="3" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Pembayaran</label>
+                    <select id="m-pay-merch" class="form-input">
+                        <option value="QRIS">QRIS</option>
+                        <option value="DANA">DANA</option>
+                        <option value="OVO">OVO</option>
+                    </select>
+                </div>
+                <div style="display:flex; gap:10px; margin-top:1.5rem;">
+                    <button type="button" class="btn btn-secondary" style="flex:1;" onclick="closeModal('merchModal')">Batal</button>
+                    <button type="submit" class="btn btn-primary" style="flex:1;">Bayar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsbarcode@3.11.5/dist/JsBarcode.all.min.js"></script>
+    
+    <script>
+        // --- 1. PRELOADER & INIT ---
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            preloader.style.opacity = '0';
+            setTimeout(() => { preloader.style.display = 'none'; }, 500);
+        });
+
+        // --- 2. NAVBAR SCROLL ---
+        window.addEventListener('scroll', () => {
+            const header = document.querySelector('header');
+            if(window.scrollY > 50) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+        });
+
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+
+        // --- 3. SCROLL ANIMATION ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if(entry.isIntersecting) entry.target.classList.add('active');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
+
+        // --- 4. MAP ---
+        const map = L.map('map').setView([-7.635, 112.565], 12);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+        
+        const puncak = L.marker([-7.6156599, 112.6200569]).addTo(map).bindPopup('Puncak Penanggungan');
+        const tam = L.marker([-7.6571582, 112.5996411]).addTo(map).bindPopup('Basecamp Tamiajeng');
+        const ked = L.marker([-7.6266678, 112.5945482]).addTo(map).bindPopup('Basecamp Kedungudi');
+        const jol = L.marker([-7.608318, 112.5931456]).addTo(map).bindPopup('Basecamp Jolotundo');
+
+        L.polyline([[-7.6571582, 112.5996411], [-7.6156599, 112.6200569]], {color:'var(--primary)', dashArray:'5, 5'}).addTo(map);
+        L.polyline([[-7.6266678, 112.5945482], [-7.6156599, 112.6200569]], {color:'blue', dashArray:'5, 5'}).addTo(map);
+        L.polyline([[-7.608318, 112.5931456], [-7.6156599, 112.6200569]], {color:'orange', dashArray:'5, 5'}).addTo(map);
+
+        function flyToMap(lat, lng) {
+            map.flyTo([lat, lng], 14);
+            document.getElementById('map-section').scrollIntoView({behavior:'smooth'});
+        }
+
+        // --- 5. BOOKING LOGIC ---
+        document.getElementById('bookingForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const id = "RVS-" + Date.now().toString().slice(-6);
+            
+            // Save Data
+            const data = {
+                id, name: document.getElementById('name').value, nik: document.getElementById('nik').value,
+                address: document.getElementById('address').value, contact: document.getElementById('contact').value,
+                date: document.getElementById('date').value, pax: document.getElementById('pax').value,
+                trail: document.getElementById('trail').value, payment: document.getElementById('payment').value,
+                status: 'Menunggu', createdAt: new Date().toLocaleString()
+            };
+            const bookings = JSON.parse(localStorage.getItem('penanggungan_bookings')) || [];
+            bookings.push(data);
+            localStorage.setItem('penanggungan_bookings', JSON.stringify(bookings));
+
+            // Populate Modal
+            document.getElementById('m-id').innerText = id;
+            document.getElementById('m-name').innerText = data.name;
+            document.getElementById('m-date').innerText = data.date;
+            
+            try { JsBarcode("#barcode", id, {format:"CODE128", lineColor:"#000", width:2, height:50, displayValue:true}); } catch(e){}
+
+            document.getElementById('bookingModal').style.display = 'flex';
+            setTimeout(()=>document.getElementById('bookingModal').classList.add('show'), 10);
+            this.reset();
+        });
+
+        // --- 6. MERCH LOGIC ---
+        function openMerchModal(name, price) {
+            document.getElementById('merchNameInp').value = name;
+            document.getElementById('merchPriceInp').value = price;
+            document.getElementById('m-prod-name').innerText = name;
+            const modal = document.getElementById('merchModal');
+            modal.style.display = 'flex';
+            setTimeout(()=>modal.classList.add('show'), 10);
+        }
+
+        document.getElementById('merchForm').addEventListener('submit', function(e){
+            e.preventDefault();
+            const data = {
+                id: "MRCH-"+Date.now().toString().slice(-6), product: document.getElementById('merchNameInp').value,
+                price: parseInt(document.getElementById('merchPriceInp').value), customer: document.getElementById('m-name-merch').value,
+                address: document.getElementById('m-addr-merch').value, payment: document.getElementById('m-pay-merch').value,
+                payStatus:'Menunggu', shipStatus:'Menunggu'
+            };
+            const orders = JSON.parse(localStorage.getItem('penanggungan_merch')) || [];
+            orders.push(data);
+            localStorage.setItem('penanggungan_merch', JSON.stringify(orders));
+            alert("Pesanan Berhasil!");
+            closeModal('merchModal');
+        });
+
+        // --- UTILS ---
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('show');
+            setTimeout(()=>el.style.display='none', 300);
+        }
+        document.querySelectorAll('.modal').forEach(m => {
+            m.addEventListener('click', e => { if(e.target === m) closeModal(m.id); });
+        });
+        document.getElementById('date').valueAsDate = new Date();
+        
+        // --- LOGIKA POPUP PERATURAN ---
+
+const termsModal = document.getElementById('termsModal');
+const agreeCheckbox = document.getElementById('agreeCheckbox');
+const btnFinalConfirm = document.getElementById('btnFinalConfirm');
+const bookingForm = document.getElementById('bookingForm');
+
+// 1. Intercept Submit Form untuk Buka Popup
+bookingForm.addEventListener('submit', function(e) {
+    e.preventDefault(); // Cegah submit langsung
+    
+    // Cek validasi form HTML5 dulu (required fields)
+    if(!bookingForm.checkValidity()){
+        bookingForm.reportValidity();
+        return;
+    }
+
+    // Tampilkan Modal Aturan
+    termsModal.style.display = 'flex';
+    // Animasi kecil agar smooth
+    setTimeout(() => {
+        termsModal.classList.add('show');
+    }, 10);
+});
+
+// 2. Logika Checkbox & Tombol Aktif
+agreeCheckbox.addEventListener('change', function() {
+    if(this.checked) {
+        btnFinalConfirm.disabled = false;
+        btnFinalConfirm.innerText = "Lanjut & Booking";
+    } else {
+        btnFinalConfirm.disabled = true;
+        btnFinalConfirm.innerText = "Centang Persetujuan";
+    }
+});
+
+// 3. Tombol Final (Lanjut ke Pembayaran)
+btnFinalConfirm.addEventListener('click', function() {
+    // Tutup Popup Aturan
+    termsModal.classList.remove('show');
+    setTimeout(() => {
+        termsModal.style.display = 'none';
+        
+        // Di sini panggil FUNGSI SUBMIT ASLI Anda sebelumnya
+        // Jika Anda menggunakan kode sebelumnya, panggil fungsi yang meng-handle data
+        submitBookingData(); 
+        
+    }, 300);
+});
+
+// Fungsi submit yang dipisah agar rapi
+function submitBookingData() {
+    // Ambil Data Input (Sama seperti kode sebelumnya)
+    const name = document.getElementById('name').value;
+    const nik = document.getElementById('nik').value;
+    const address = document.getElementById('address').value;
+    const contact = document.getElementById('contact').value;
+    const date = document.getElementById('date').value;
+    const pax = document.getElementById('pax').value;
+    const trail = document.getElementById('trail').value;
+    const payment = document.getElementById('payment').value;
+
+    // Generate ID
+    const resvId = "RVS-" + Date.now().toString().slice(-6) + Math.floor(Math.random() * 100);
+
+    // Simpan ke LocalStorage
+    const bookingData = {
+        id: resvId, name: name, nik: nik, address: address, contact: contact,
+        date: date, pax: pax, trail: "Via " + trail, payment: payment,
+        status: 'Menunggu Pembayaran', createdAt: new Date().toLocaleString()
+    };
+
+    let bookings = JSON.parse(localStorage.getItem('penanggungan_bookings')) || [];
+    bookings.push(bookingData);
+    localStorage.setItem('penanggungan_bookings', JSON.stringify(bookings));
+
+    // Isi Modal Booking Sukses (Barcode, dll)
+    document.getElementById('m-id').innerText = resvId;
+    document.getElementById('m-name').innerText = name;
+    document.getElementById('m-date').innerText = date;
+
+    // Generate Barcode
+    try {
+        JsBarcode("#barcode", resvId, { format: "CODE128", lineColor: "#000", width: 2, height: 50, displayValue: true });
+    } catch (e) { console.error(e); }
+
+    // Tampilkan Modal Sukses
+    const successModal = document.getElementById('bookingModal');
+    successModal.style.display = 'flex';
+    setTimeout(()=>successModal.classList.add('show'), 10);
+
+    // Reset Form
+    bookingForm.reset();
+    document.getElementById('date').valueAsDate = new Date();
+    
+    // Reset Checkbox Popup
+    agreeCheckbox.checked = false;
+    btnFinalConfirm.disabled = true;
+}
+    </script>
+</body>
+</html>
